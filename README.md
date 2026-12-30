@@ -69,21 +69,21 @@ I pesi vengono ricalcolati proporzionalmente solo sui pilastri effettivamente di
 
 1. **Altman Adattivo (25%):**
    * **Altman Z (1968, *Journal of Finance*)** per aziende manifatturiere/industriali:
-     $$Z = 1{,}2A + 1{,}4B + 3{,}3C + 0{,}6D + 1{,}0E \quad (\text{soglie } 1{,}81 \text{ e } 2{,}99)$$
+     `Z = 1,2·A + 1,4·B + 3,3·C + 0,6·D + 1,0·E` (soglie: `< 1,81` Allarme, `1,81–2,99` Zona Grigia, `> 2,99` Zona Sicura).
    * **Altman Z'' (1995)** per aziende non manifatturiere (tecnologia, software, servizi, sanità):
-     $$Z'' = 6{,}56X_1 + 3{,}26X_2 + 6{,}72X_3 + 1{,}05X_4 \quad (\text{soglie } 1{,}10 \text{ e } 2{,}60)$$
-   * **Escluso automaticamente** su banche e assicurazioni; su bilanci europei IFRS privi della voce `Total Liabilities`, calcola il totale passività dall'identità contabile $\text{Attivo} - \text{Patrimonio Totale}$.
+     `Z'' = 6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4` (soglie: `< 1,10` Allarme, `1,10–2,60` Zona Grigia, `> 2,60` Zona Sicura).
+   * **Escluso automaticamente** su banche e assicurazioni; su bilanci europei IFRS privi della voce `Total Liabilities`, calcola il totale passività dall'identità contabile `Attivo − Patrimonio Totale`.
 2. **Piotroski F-Score (25%, *Journal of Accounting Research* 2000):** valuta fino a 9 criteri oggettivi di miglioramento anno su anno (usando attivo di inizio esercizio su 3 anni per ROA/rotazione asset, attivo medio per la leva, e numero azioni sempre dalla stessa fonte di bilancio) dichiarando sempre quanti criteri su 9 erano realmente valutabili.
 3. **Forza Economica Moderna (30%):**
-   * **Novy-Marx Gross Profitability (2013, *JFE*):** $\text{Utile Lordo} / \text{Totale Attivo}$ (con fallback IFRS $\text{Ricavi} - \text{Costo del Venduto}$).
-   * **ROIC Reale (Damodaran / Mauboussin):** $\text{NOPAT} / \text{Capitale Investito Medio}$, con aliquota fiscale effettiva delimitata tra `10%` e `35%`. Per banche e assicurazioni utilizza il **ROE su Patrimonio Netto Medio** (standard CFA).
+   * **Novy-Marx Gross Profitability (2013, *JFE*):** `Utile Lordo / Totale Attivo` (con fallback IFRS `Ricavi − Costo del Venduto`).
+   * **ROIC Reale (Damodaran / Mauboussin):** `NOPAT / Capitale Investito Medio`, con aliquota fiscale effettiva delimitata tra `10%` e `35%`. Per banche e assicurazioni utilizza il **ROE su Patrimonio Netto Medio** (standard CFA).
 4. **Qualità della Cassa Reale e Debito (20%):**
-   * **Free Cash Flow Reale al netto della Stock-Based Compensation (SBC):** $\text{FCF} - \max(\text{SBC}, 0)$.
-   * **Sloan Accrual Ratio (1996, *The Accounting Review*):** $(\text{Utile Netto} - \text{OCF}) / \text{Attivo Medio}$ (premiato solo quando la cassa operativa è positiva).
-   * **Debito Netto** e **Copertura Interessi** ($\text{EBIT} / |\text{Interessi Passivi}|$).
+   * **Free Cash Flow Reale al netto della Stock-Based Compensation (SBC):** `FCF − max(SBC, 0)`.
+   * **Sloan Accrual Ratio (1996, *The Accounting Review*):** `(Utile Netto − OCF) / Attivo Medio` (premiato solo quando la cassa operativa è positiva).
+   * **Debito Netto** e **Copertura Interessi** (`EBIT / |Interessi Passivi|`).
 
 ### Asse X — Fase del Capitale (`-100` a `+100`)
-Integra il **Ciclo di Cassa di Victoria Dickinson (2011, *The Accounting Review*)** su tutte le 8 combinazioni dei segni di OCF, ICF e FCF, il **Tasso di Reinvestimento Moderno** $(\text{CapEx} + \text{R\&D}) / \text{OCF}$, il segno del **FCF Reale** e l'intensità di **R&D sui ricavi**.
+Integra il **Ciclo di Cassa di Victoria Dickinson (2011, *The Accounting Review*)** su tutte le 8 combinazioni dei segni di OCF, ICF e FCF, il **Tasso di Reinvestimento Moderno** `(CapEx + R&D) / OCF`, il segno del **FCF Reale** e l'intensità di **R&D sui ricavi**.
 
 ### Scudi Anti-Distorsione Critica
 * **Sbarramento di Sopravvivenza (*Survival Gate*):** un'azienda con **Cash Runway** fisica inferiore a `1 anno` viene limitata a `Y ≤ 38`; un'azienda in Altman *Zona di Allarme* con copertura interessi `< 1,5x` o cassa operativa negativa viene limitata a `Y ≤ 44`, così da non poter mai apparire come "solida (`≥ 50`)".
@@ -96,17 +96,20 @@ Integra il **Ciclo di Cassa di Victoria Dickinson (2011, *The Accounting Review*
 
 ## Pubblicazione Privata su Streamlit Community Cloud (0 €)
 
-### 1. Verifica i file sul tuo GitHub privato
-Assicurati che nel repository privato `app_investments` (branch `main`) siano presenti `app.py`, `requirements.txt` e `README.md`.
+### 1. Carica o sincronizza i file sul tuo GitHub privato
+Assicurati che sul tuo repository GitHub privato `app_investments` (branch `main`) siano stati effettivamente salvati (push/commit) `app.py`, `requirements.txt` e `README.md`.
 
-### 2. Collega GitHub a Streamlit Community Cloud
+### 2. Autorizza i repository privati su Streamlit Community Cloud
+Di default, al primo accesso con GitHub, Streamlit vede solo i repository **pubblici**. Per far comparire un repository **privato**:
 1. Vai su [share.streamlit.io](https://share.streamlit.io) ed effettua l'accesso con **Continue with GitHub**.
-2. Apri **Settings → Linked accounts → Source control** e autorizza Streamlit ad accedere ai repository privati.
+2. Apri il menu in alto (icona profilo / workspace) → **Settings → Linked accounts** (oppure, nella schermata **Deploy an app**, clicca **Authorize private repositories** / **Grant access to private repos**).
+3. Conferma l'autorizzazione su GitHub (su GitHub puoi verificarla in **Settings → Applications → Authorized OAuth Apps → Streamlit**).
+4. Ricarica la pagina di Streamlit (o fai logout e di nuovo login).
 
 ### 3. Avvia il Deploy privato
-1. Clicca **Create app** (o **Deploy an app**).
+1. Clicca **Create app** → **Deploy a public app from GitHub** / **Yup, I have an app**.
 2. Seleziona:
-   * **Repository:** `tuo-utente/app_investments`
+   * **Repository:** `tuo-utente/app_investments` (se non compare subito nel menu a tendina, puoi incollare direttamente l'URL completo `https://github.com/tuo-utente/app_investments/blob/main/app.py`)
    * **Branch:** `main`
    * **Main file path:** `app.py`
 3. Clicca **Deploy!** e attendi 1–2 minuti l'installazione delle librerie.
@@ -127,6 +130,7 @@ streamlit run app.py
 
 | Situazione | Cosa fare |
 | :--- | :--- |
+| **Il repository privato non compare su Streamlit** | 1) Verifica su `github.com` che i file `app.py` e `requirements.txt` siano stati davvero caricati/sincronizzati nel repository. 2) Su Streamlit vai in **Settings → Linked accounts** e autorizza l'accesso ai **repository privati** (di default Streamlit vede solo quelli pubblici). 3) Ricarica Streamlit o incolla direttamente l'URL completo `https://github.com/tuo-utente/app_investments/blob/main/app.py`. 4) Ricorda che il piano gratuito permette **1 sola app privata** alla volta. |
 | **Titoli italiani ed europei** | Aggiungi il suffisso della borsa al ticker: `.MI` Milano (`ENI.MI`, `RACE.MI`, `ISP.MI`), `.DE` Francoforte, `.PA` Parigi, `.L` Londra. |
 | **Errore `HTTP 429` (Yahoo Finance)** | Yahoo limita richieste troppo ravvicinate. L'app non scarica nulla all'avvio, usa una cache di 1 ora solo sui download riusciti e ritenta automaticamente; analizza preferibilmente **4–8 titoli alla volta** e attendi 1–2 minuti in caso di blocco temporaneo. |
 | **App "addormentata"** | Sul piano gratuito Streamlit mette in pausa l'app dopo ore di inattività: premi **"Yes, get this app back up!"** e attendi ~30 secondi. |
